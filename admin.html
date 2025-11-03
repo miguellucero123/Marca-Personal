@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - METGO_3D</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header>
+        <h1>Panel de Administración METGO_3D</h1>
+        <div class="user-info">
+            <span id="currentUser">Admin</span>
+            <button id="logoutBtn">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="dashboard-grid">
+            <div class="card">
+                <h2>Configuración de Alertas</h2>
+                <form id="alertConfigForm">
+                    <div class="form-group">
+                        <label>Temperatura Máxima (°C):</label>
+                        <input type="number" id="maxTemp" step="0.1" value="30">
+                    </div>
+                    <div class="form-group">
+                        <label>Temperatura Mínima (°C):</label>
+                        <input type="number" id="minTemp" step="0.1" value="10">
+                    </div>
+                    <div class="form-group">
+                        <label>Nivel crítico PM2.5 (μg/m³):</label>
+                        <input type="number" id="maxPM25" step="0.1" value="50">
+                    </div>
+                    <button type="submit">Guardar Configuración</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Estaciones de Monitoreo</h2>
+                <div class="station-list">
+                    <div class="station">
+                        <h3>Copiapó Centro</h3>
+                        <span class="status active">Activo</span>
+                        <button onclick="calibrateStation('copiapo')">Calibrar</button>
+                    </div>
+                    <div class="station">
+                        <h3>Paipote</h3>
+                        <span class="status active">Activo</span>
+                        <button onclick="calibrateStation('paipote')">Calibrar</button>
+                    </div>
+                </div>
+                <button id="addStationBtn">Agregar Nueva Estación</button>
+            </div>
+
+            <div class="card">
+                <h2>Exportar Datos</h2>
+                <form id="exportForm">
+                    <div class="form-group">
+                        <label>Estación:</label>
+                        <select id="stationSelect">
+                            <option value="all">Todas las estaciones</option>
+                            <option value="copiapo">Copiapó</option>
+                            <option value="paipote">Paipote</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha Inicio:</label>
+                        <input type="date" id="startDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha Fin:</label>
+                        <input type="date" id="endDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Formato:</label>
+                        <select id="formatSelect">
+                            <option value="csv">CSV</option>
+                            <option value="json">JSON</option>
+                            <option value="xlsx">Excel</option>
+                        </select>
+                    </div>
+                    <button type="submit">Exportar Datos</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Historial de Alertas</h2>
+                <div class="alert-history" id="alertHistory">
+                    <!-- Se llenará dinámicamente -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h2>Agregar Nueva Estación</h2>
+            <form id="newStationForm">
+                <div class="form-group">
+                    <label>Nombre de la Estación:</label>
+                    <input type="text" id="stationName" required>
+                </div>
+                <div class="form-group">
+                    <label>Ubicación (Coordenadas):</label>
+                    <input type="text" id="stationLocation" placeholder="Lat, Long" required>
+                </div>
+                <div class="form-group">
+                    <label>Tipo de Sensores:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="temp" checked> Temperatura</label>
+                        <label><input type="checkbox" value="humidity"> Humedad</label>
+                        <label><input type="checkbox" value="pm25"> PM2.5</label>
+                        <label><input type="checkbox" value="pm10"> PM10</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button type="submit">Guardar</button>
+                    <button type="button" onclick="closeModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="db-connection.js"></script>
+    <script type="module" src="admin.js"></script>
+</body>
+</html>

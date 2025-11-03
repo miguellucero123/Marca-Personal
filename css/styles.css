@@ -1,0 +1,252 @@
+/* Variables CSS para reutilización de colores y valores comunes */
+:root {
+    --color-primary: #3498db;
+    --color-primary-dark: #2980b9;
+    --color-text: #2c3e50;
+    --color-text-light: #666;
+    --transition-default: all 0.3s ease;
+}
+
+/* Estilos generales */
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: #ffffff;
+    color: var(--color-text);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    line-height: 1.6;
+    letter-spacing: 0.3px;
+}
+
+/* Encabezados */
+h1 {
+    color: #2c3e50;
+    font-weight: 200;
+    font-size: 3.5em;
+    margin: 40px 0;
+    text-align: center;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+h1:hover {
+    letter-spacing: 4px;
+    color: #3498db;
+}
+
+h2 {
+    color: #34495e;
+    font-weight: 300;
+    margin-top: 30px;
+    font-size: 1.8em;
+    letter-spacing: 1px;
+    position: relative;
+    padding-left: 15px;
+}
+
+h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 70%;
+    background-color: #3498db;
+    border-radius: 2px;
+}
+
+h3 {
+    color: #2c3e50;
+    font-weight: 400;
+    font-size: 1.5em;
+    letter-spacing: 0.5px;
+    margin: 25px 0;
+    text-align: center;
+}
+
+/* Párrafos y contenido */
+p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #444;
+    text-align: justify;
+    margin-bottom: 1.5em;
+}
+
+/* Perfil y contenido */
+.profile-content {
+    max-width: 800px;
+    line-height: 1.8;
+    margin: 0 auto;
+}
+
+.profile-content p {
+    margin-bottom: 20px;
+}
+
+.profile-image {
+    display: block;
+    margin: 20px auto;
+    width: 400px;  /* Ancho específico de 400px */
+    height: 300px; /* Alto específico de 300px */
+    object-fit: contain; /* Mantiene la proporción de la imagen */
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.profile-image:hover {
+    transform: translateY(-5px);
+}
+
+/* Enlaces sociales */
+.social-links {
+    margin: 30px 0;
+    text-align: center;
+}
+
+.social-links a {
+    color: #3498db;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 25px;
+    border: 2px solid #3498db;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.social-links a:hover {
+    background-color: #3498db;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(52, 152, 219, 0.2);
+}
+
+/* Navegación */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid #eee;
+}
+
+nav li {
+    padding: 15px 30px;
+}
+
+nav a {
+    color: #2c3e50;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 50%;
+    background-color: #3498db;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    color: #3498db;
+}
+
+nav a:hover::after {
+    width: 100%;
+    left: 0;
+}
+
+/* Barra lateral */
+aside ul {
+    list-style: none;
+    padding: 0;
+}
+
+aside li {
+    padding: 10px 0;
+    color: #666;
+    transition: all 0.3s ease;
+    position: relative;
+    padding-left: 20px;
+}
+
+aside li::before {
+    content: "•";
+    color: #3498db;
+    position: absolute;
+    left: 0;
+    top: 10px;
+}
+
+aside li:hover {
+    color: #3498db;
+    transform: translateX(5px);
+}
+
+/* Pie de página */
+footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid #eee;
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+}
+
+footer ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+footer a {
+    color: #666;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: #3498db;
+}
+
+footer .social-links {
+    margin: 20px 0;
+}
+
+footer .social-links a {
+    font-size: 16px;
+    color: #fff;
+    background-color: #3498db;
+    padding: 12px 25px;
+    border-radius: 50px;
+    border: none;
+}
+
+footer .social-links a:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
