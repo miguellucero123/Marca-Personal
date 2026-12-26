@@ -1,14 +1,17 @@
-# Portfolio Personal - Miguel Lucero
+# Portfolio Personal — Miguel Lucero
 
 ## Descripción
-Portfolio profesional que destaca mi experiencia en meteorología de montaña, calidad del aire y análisis de datos.
 
-## Tecnologías Utilizadas
+Portfolio profesional en el que presento mi experiencia en meteorología de montaña, calidad del aire y análisis de datos.
+
+## Tecnologías
+
 - HTML5
 - CSS3
 - JavaScript
 
-## Estructura del Proyecto
+## Estructura del proyecto
+
 ```
 .
 ├── css/
@@ -18,24 +21,31 @@ Portfolio profesional que destaca mi experiencia en meteorología de montaña, c
 ├── img/
 │   └── cursopython.png
 ├── m2l1.html
+├── LICENSE
 └── README.md
 ```
 
 ## Características
+
 - Diseño responsivo
 - Animaciones suaves
 - Integración con LinkedIn
 - Visualización optimizada de imágenes
 
 ## Instalación
-1. Clona el repositorio
+
+1. Clona el repositorio:
+
    ```bash
-   git clone https://github.com/TU_USUARIO/TU_REPOSITORIO.git
+   git clone https://github.com/miguellucero123/Marca-Personal.git
    ```
-2. Abre `m2l1.html` en tu navegador
+
+2. Abre `m2l1.html` en tu navegador.
 
 ## Contacto
-Puedes encontrarme en [LinkedIn](https://www.linkedin.com/in/metgo3d/)
+
+Puedes encontrarme en [LinkedIn](https://www.linkedin.com/in/metgo3d/).
 
 ## Licencia
-Este proyecto está bajo la Licencia MIT
+
+Este proyecto está bajo la [Licencia MIT](LICENSE).
